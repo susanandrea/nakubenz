@@ -45,11 +45,11 @@
   },
   "topbar": {
     "search": "Search accounts, transactions, IBANs…",
-    "profile": "Anna Bergmann",
+    "profile": "Marina Wishart",
     "profileSub": "Private Customer"
   },
   "dashboard": {
-    "greeting": "Good to see you, Anna",
+    "greeting": "Good to see you, Marina",
     "overview": "Here's your financial overview for today",
     "checking": "Checking Account",
     "savings": "Savings Balance",

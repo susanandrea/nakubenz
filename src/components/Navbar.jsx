@@ -44,7 +44,7 @@ export default function Navbar({ onMenuClick }) {
             onClick={() => setLangOpen((o) => !o)}
             className="flex items-center gap-1 px-2.5 py-2 rounded-lg text-sm font-medium hover:bg-navy-50 dark:hover:bg-white/5 focus-ring"
           >
-            {i18n.language === 'de' ? '🇩🇪' : '🇬🇧'}
+            {i18n.language === 'de' ? '🇩🇪' : i18n.language === 'fr' ? '🇫🇷' : i18n.language === 'nl' ? '🇳🇱' : i18n.language === 'pt' ? '🇵🇹' : i18n.language === 'es' ? '🇪🇸' : '🇬🇧'}
             <span className="hidden sm:inline uppercase text-xs text-navy-400">{i18n.language}</span>
             <ChevronDown size={14} />
           </button>
@@ -55,6 +55,18 @@ export default function Navbar({ onMenuClick }) {
               </button>
               <button onClick={() => changeLang('de')} className="w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-navy-50 dark:hover:bg-white/5 flex items-center gap-2">
                 🇩🇪 Deutsch
+              </button>
+              <button onClick={() => changeLang('fr')} className="w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-navy-50 dark:hover:bg-white/5 flex items-center gap-2">
+                🇫🇷 Français
+              </button>
+              <button onClick={() => changeLang('nl')} className="w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-navy-50 dark:hover:bg-white/5 flex items-center gap-2">
+                🇳🇱 Nederlands
+              </button>
+              <button onClick={() => changeLang('pt')} className="w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-navy-50 dark:hover:bg-white/5 flex items-center gap-2">
+                🇵🇹 Português
+              </button>
+              <button onClick={() => changeLang('es')} className="w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-navy-50 dark:hover:bg-white/5 flex items-center gap-2">
+                🇪🇸 Español
               </button>
             </div>
           )}
@@ -83,7 +95,7 @@ export default function Navbar({ onMenuClick }) {
           className="flex items-center gap-2 pl-2 pr-1 py-1 rounded-full hover:bg-navy-50 dark:hover:bg-white/5 focus-ring"
         >
           <div className="w-8 h-8 rounded-full bg-gradient-to-br from-navy-600 to-navy-900 flex items-center justify-center text-white text-xs font-semibold">
-            AB
+            MW
           </div>
           <div className="hidden md:block text-left">
             <p className="text-xs font-medium leading-tight">{t('topbar.profile')}</p>

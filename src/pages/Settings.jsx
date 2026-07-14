@@ -57,6 +57,10 @@ export default function Settings() {
         <div className="flex gap-2 mt-2">
           <button onClick={() => changeLang('en')} className={`px-4 py-2 rounded-xl text-sm font-medium border ${i18n.language === 'en' ? 'bg-navy-900 dark:bg-gold-500 text-white dark:text-navy-900 border-transparent' : 'border-navy-200 dark:border-white/15'}`}>🇬🇧 English</button>
           <button onClick={() => changeLang('de')} className={`px-4 py-2 rounded-xl text-sm font-medium border ${i18n.language === 'de' ? 'bg-navy-900 dark:bg-gold-500 text-white dark:text-navy-900 border-transparent' : 'border-navy-200 dark:border-white/15'}`}>🇩🇪 Deutsch</button>
+          <button onClick={() => changeLang('fr')} className={`px-4 py-2 rounded-xl text-sm font-medium border ${i18n.language === 'fr' ? 'bg-navy-900 dark:bg-gold-500 text-white dark:text-navy-900 border-transparent' : 'border-navy-200 dark:border-white/15'}`}>🇫🇷 Français</button>
+          <button onClick={() => changeLang('nl')} className={`px-4 py-2 rounded-xl text-sm font-medium border ${i18n.language === 'nl' ? 'bg-navy-900 dark:bg-gold-500 text-white dark:text-navy-900 border-transparent' : 'border-navy-200 dark:border-white/15'}`}>🇳🇱 Nederlands</button>
+          <button onClick={() => changeLang('pt')} className={`px-4 py-2 rounded-xl text-sm font-medium border ${i18n.language === 'pt' ? 'bg-navy-900 dark:bg-gold-500 text-white dark:text-navy-900 border-transparent' : 'border-navy-200 dark:border-white/15'}`}>🇵🇹 Português</button>
+          <button onClick={() => changeLang('es')} className={`px-4 py-2 rounded-xl text-sm font-medium border ${i18n.language === 'es' ? 'bg-navy-900 dark:bg-gold-500 text-white dark:text-navy-900 border-transparent' : 'border-navy-200 dark:border-white/15'}`}>🇪🇸 Español</button>
         </div>
       </Section>
 

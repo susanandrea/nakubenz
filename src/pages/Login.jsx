@@ -113,7 +113,7 @@ export default function Login() {
       {/* Top bar */}
       <div className="absolute top-6 right-6 flex items-center gap-2 z-20">
         <div className="relative">
-          <button
+          {/* <button
             onClick={() => {
               setBgOpen((o) => !o);
               setLangOpen(false);
@@ -122,7 +122,7 @@ export default function Login() {
             title="Change background"
           >
             <Image size={16} />
-          </button>
+          </button> */}
           {bgOpen && (
             <div className="absolute right-0 mt-2 w-64 bg-white dark:bg-navy-800 rounded-xl shadow-card p-3 z-30 text-slate-800 dark:text-white border border-slate-100 dark:border-navy-700">
               <label className="block text-xs font-semibold mb-1.5 text-navy-900 dark:text-white">Background Image URL</label>
@@ -152,12 +152,16 @@ export default function Login() {
             }}
             className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm text-white/90 glass focus-ring"
           >
-            {i18n.language === 'de' ? '🇩🇪 DE' : '🇬🇧 EN'} <ChevronDown size={14} />
+            {i18n.language === 'de' ? '🇩🇪 DE' : i18n.language === 'fr' ? '🇫🇷 FR' : i18n.language === 'nl' ? '🇳🇱 NL' : i18n.language === 'pt' ? '🇵🇹 PT' : i18n.language === 'es' ? '🇪🇸 ES' : '🇬🇧 EN'} <ChevronDown size={14} />
           </button>
           {langOpen && (
             <div className="absolute right-0 mt-2 w-36 bg-white dark:bg-navy-800 rounded-xl shadow-card p-1 z-30">
               <button onClick={() => changeLang('en')} className="w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-navy-50 dark:hover:bg-white/5">🇬🇧 English</button>
               <button onClick={() => changeLang('de')} className="w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-navy-50 dark:hover:bg-white/5">🇩🇪 Deutsch</button>
+              <button onClick={() => changeLang('fr')} className="w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-navy-50 dark:hover:bg-white/5">🇫🇷 Français</button>
+              <button onClick={() => changeLang('nl')} className="w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-navy-50 dark:hover:bg-white/5">🇳🇱 Nederlands</button>
+              <button onClick={() => changeLang('pt')} className="w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-navy-50 dark:hover:bg-white/5">🇵🇹 Português</button>
+              <button onClick={() => changeLang('es')} className="w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-navy-50 dark:hover:bg-white/5">🇪🇸 Español</button>
             </div>
           )}
         </div>
@@ -305,7 +309,7 @@ export default function Login() {
             </div>
           </div>
 
-          <p className="text-center text-[11px] text-navy-400 mt-4">{t('login.demoNotice')}</p>
+          {/* <p className="text-center text-[11px] text-navy-400 mt-4">{t('login.demoNotice')}</p> */}
         </motion.div>
       </div>
 

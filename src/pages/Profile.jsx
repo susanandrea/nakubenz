@@ -6,12 +6,12 @@ export default function Profile() {
   const { t } = useTranslation();
 
   const fields = [
-    [t('profile.fullName'), 'Anna Bergmann'],
-    [t('profile.dob'), '14.03.1991'],
-    [t('profile.address'), 'Uhlandstraße 42, 10719 Berlin, Germany'],
-    [t('profile.phone'), '+49 176 5544 3322'],
+    [t('profile.fullName'), 'Marina Wishart'],
+    [t('profile.dob'), '11.07.1993'],
+    [t('profile.address'), 'Lerchenstraße 110a, Germany'],
+    [t('profile.phone'), '+49 155 103 41979'],
     [t('profile.nationality'), 'German'],
-    [t('profile.occupation'), 'Product Designer'],
+    [t('profile.occupation'), 'Military personnel'],
     [t('profile.language'), 'Deutsch / English'],
     [t('profile.customerSince'), 'March 2018'],
   ];
@@ -31,10 +31,10 @@ export default function Profile() {
       <div className="card p-6 sm:p-8">
         <div className="flex items-center gap-4 mb-8">
           <div className="w-20 h-20 rounded-full bg-gradient-to-br from-navy-600 to-navy-900 flex items-center justify-center text-white text-2xl font-semibold shrink-0">
-            AB
+            MW
           </div>
           <div>
-            <p className="font-display text-xl text-navy-900 dark:text-white">Anna Bergmann</p>
+            <p className="font-display text-xl text-navy-900 dark:text-white">Marina Wishart</p>
             <p className="text-sm text-navy-400">{t('topbar.profileSub')} · #4821 0357</p>
           </div>
         </div>
