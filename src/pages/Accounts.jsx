@@ -4,18 +4,27 @@ import { motion } from 'framer-motion';
 import { Wallet, PiggyBank, TrendingUp, Briefcase, Download, ArrowRight, Copy } from 'lucide-react';
 import accounts from '../data/accounts.json';
 import { PageHeader, StatusPill, formatMoney } from '../components/common';
+import { useBanking } from '../context/BankingContext';
 
 const icons = { checking: Wallet, savings: PiggyBank, investment: TrendingUp, business: Briefcase };
 const labels = { checking: 'checking', savings: 'savingsType', investment: 'investmentType', business: 'business' };
 
 export default function Accounts() {
   const { t } = useTranslation();
+  const { balance } = useBanking();
+
+  const accountCards = accounts.map((a) => {
+    if (a.type === 'checking') {
+      return { ...a, balance };
+    }
+    return a;
+  });
 
   return (
     <div>
       <PageHeader title={t('accounts.title')} subtitle={t('accounts.subtitle')} />
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        {accounts.map((a, i) => {
+        {accountCards.map((a, i) => {
           const Icon = icons[a.type];
           return (
             <motion.div

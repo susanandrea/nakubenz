@@ -7,6 +7,7 @@ import {
   ChevronsLeft, ChevronsRight, ShieldCheck,
 } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
+import { useBanking } from '../context/BankingContext';
 
 const items = [
   { to: '/dashboard', icon: LayoutDashboard, key: 'dashboard' },
@@ -32,6 +33,7 @@ export default function Sidebar({ collapsed, setCollapsed, mobileOpen, setMobile
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { logout } = useAuth();
+  const { balance } = useBanking();
 
   const handleLogout = () => {
     logout();
@@ -84,7 +86,13 @@ export default function Sidebar({ collapsed, setCollapsed, mobileOpen, setMobile
           ))}
         </nav>
 
-        <div className="p-3 border-t border-white/10 space-y-1">
+        <div className="p-3 border-t border-white/10 space-y-2">
+          {!collapsed && (
+            <div className="rounded-xl border border-white/10 bg-white/5 p-3">
+              <p className="text-[11px] uppercase tracking-[0.24em] text-navy-300">Available balance</p>
+              <p className="mt-2 text-lg font-semibold text-white">${balance.toFixed(2)}</p>
+            </div>
+          )}
           <button
             onClick={handleLogout}
             className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-navy-200 hover:bg-white/5 hover:text-white transition-colors focus-ring"

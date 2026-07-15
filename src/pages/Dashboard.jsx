@@ -8,17 +8,18 @@ import {
 import { AreaChart, Area, ResponsiveContainer, XAxis, Tooltip, PieChart, Pie, Cell } from 'recharts';
 import { Link } from 'react-router-dom';
 import accounts from '../data/accounts.json';
-import transactions from '../data/transactions.json';
 import cards from '../data/cards.json';
 import savingsGoals from '../data/savingsGoals.json';
 import investments from '../data/investments.json';
 import beneficiaries from '../data/beneficiaries.json';
 import { StatCard, StatusPill, ProgressBar, formatMoney, formatDate } from '../components/common';
+import { useBanking } from '../context/BankingContext';
 
 const goalIcons = { shield: Shield, plane: Plane, car: Car, home: Home, book: Book };
 
 export default function Dashboard() {
   const { t, i18n } = useTranslation();
+  const { balance, transactions } = useBanking();
   const [selectedBeneficiary, setSelectedBeneficiary] = useState(beneficiaries[0]?.id || '');
   const [amount, setAmount] = useState('');
 
@@ -28,6 +29,7 @@ export default function Dashboard() {
   const creditCard = cards.find((c) => c.type === 'Credit');
 
   const recent = transactions.slice(0, 6);
+  const accountBalance = balance;
   const upcoming = [
     { id: 'u1', name: 'Rundfunkbeitrag', date: '2026-07-15', amount: 18.36 },
     { id: 'u2', name: 'E.ON Energie', date: '2026-07-18', amount: 84.2 },
@@ -53,7 +55,7 @@ export default function Dashboard() {
       .sort((a, b) => b[1] - a[1])
       .slice(0, 6)
       .map(([name, value], i) => ({ name, value: +value.toFixed(2), color: colors[i % colors.length] }));
-  }, []);
+  }, [transactions]);
 
   return (
     <div>
@@ -66,7 +68,7 @@ export default function Dashboard() {
 
       {/* Balance cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
-        <StatCard label={t('dashboard.checking')} value={formatMoney(checking.balance)} icon={Wallet} tone="default" delay={0} sub={checking.iban} />
+        <StatCard label={t('dashboard.checking')} value={formatMoney(accountBalance, 'USD')} icon={Wallet} tone="default" delay={0} sub={checking.iban} />
         <StatCard label={t('dashboard.savings')} value={formatMoney(savings.balance)} icon={PiggyBank} tone="light" delay={0.05} />
         <StatCard label={t('dashboard.investment')} value={formatMoney(investment.balance)} icon={TrendingUp} tone="light" delay={0.1} sub={`+${investments.totalReturnPct}%`} />
         <StatCard label={t('dashboard.creditCard')} value={formatMoney(creditCard.spentMonthly)} icon={CreditCard} tone="gold" delay={0.15} sub={`•••• ${creditCard.last4}`} />

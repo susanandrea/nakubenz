@@ -6,13 +6,16 @@ import './index.css'
 import App from './App.jsx'
 import { ThemeProvider } from './context/ThemeContext.jsx'
 import { AuthProvider } from './context/AuthContext.jsx'
+import { BankingProvider } from './context/BankingContext.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
       <ThemeProvider>
         <AuthProvider>
-          <App />
+          <BankingProvider>
+            <App />
+          </BankingProvider>
         </AuthProvider>
       </ThemeProvider>
     </BrowserRouter>

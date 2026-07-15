@@ -1,14 +1,15 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Search, Download, FileDown, ArrowDownRight, ArrowUpRight, ChevronLeft, ChevronRight, SlidersHorizontal } from 'lucide-react';
-import transactions from '../data/transactions.json';
 import { PageHeader, StatusPill, formatMoney, formatDate } from '../components/common';
 import TransactionModal from '../components/TransactionModal';
+import { useBanking } from '../context/BankingContext';
 
 const PAGE_SIZE = 12;
 
 export default function Transactions() {
   const { t } = useTranslation();
+  const { transactions } = useBanking();
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState('all');
   const [category, setCategory] = useState('all');
@@ -22,7 +23,7 @@ export default function Transactions() {
   const [selected, setSelected] = useState(null);
   const [filtersOpen, setFiltersOpen] = useState(false);
 
-  const categories = useMemo(() => [...new Set(transactions.map((t) => t.category))].sort(), []);
+  const categories = useMemo(() => [...new Set(transactions.map((t) => t.category))].sort(), [transactions]);
 
   const filtered = useMemo(() => {
     let list = transactions.filter((tx) => {
@@ -47,7 +48,7 @@ export default function Transactions() {
       return sort === 'newest' ? db - da : da - db;
     });
     return list;
-  }, [query, status, category, type, sort, minAmount, maxAmount, dateFrom, dateTo]);
+  }, [transactions, query, status, category, type, sort, minAmount, maxAmount, dateFrom, dateTo]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const pageSafe = Math.min(page, totalPages);
