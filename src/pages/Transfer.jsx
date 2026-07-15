@@ -9,7 +9,7 @@ import Modal from '../components/Modal';
 import { useBanking } from '../context/BankingContext';
 import { calculateTotalAmount } from '../services/transferService';
 
-const empty = { recipient: '', iban: '', bank: '', country: 'Germany', amount: '', currency: 'USD', reference: '', description: '', date: '', type: 'standard' };
+const empty = { recipient: '', iban: '', bank: '', country: 'Germany', amount: '', currency: 'EUR', reference: '', description: '', date: '', type: 'standard' };
 
 export default function Transfer() {
   const { t } = useTranslation();

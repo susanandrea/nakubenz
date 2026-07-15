@@ -6,6 +6,8 @@ import {
   MessageSquare, FileText, LifeBuoy, Settings, User, LogOut,
   ChevronsLeft, ChevronsRight, ShieldCheck,
 } from 'lucide-react';
+import accounts from '../data/accounts.json';
+import { formatMoney } from './common';
 import { useAuth } from '../hooks/useAuth';
 import { useBanking } from '../context/BankingContext';
 
@@ -34,6 +36,8 @@ export default function Sidebar({ collapsed, setCollapsed, mobileOpen, setMobile
   const navigate = useNavigate();
   const { logout } = useAuth();
   const { balance } = useBanking();
+  const checking = accounts.find((account) => account.type === 'checking');
+  const checkingCurrency = checking?.currency || 'EUR';
 
   const handleLogout = () => {
     logout();
@@ -90,7 +94,7 @@ export default function Sidebar({ collapsed, setCollapsed, mobileOpen, setMobile
           {!collapsed && (
             <div className="rounded-xl border border-white/10 bg-white/5 p-3">
               <p className="text-[11px] uppercase tracking-[0.24em] text-navy-300">Available balance</p>
-              <p className="mt-2 text-lg font-semibold text-white">${balance.toFixed(2)}</p>
+              <p className="mt-2 text-lg font-semibold text-white">{formatMoney(balance, checkingCurrency)}</p>
             </div>
           )}
           <button

@@ -1,21 +1,26 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import accounts from '../data/accounts.json';
 import { createTransferTransaction, getStoredDemoState, persistDemoState, resetDemoStorage, DEMO_INITIAL_BALANCE } from '../services/transferService';
 
 const BankingContext = createContext(null);
 
 export function BankingProvider({ children }) {
-  const [balance, setBalance] = useState(DEMO_INITIAL_BALANCE);
+  const initialCheckingBalance = Number(accounts.find((account) => account.type === 'checking')?.balance ?? DEMO_INITIAL_BALANCE);
+  const [balance, setBalance] = useState(() => {
+    const stored = getStoredDemoState();
+    return Number.isFinite(stored.balance) ? stored.balance : initialCheckingBalance;
+  });
   const [transactions, setTransactions] = useState([]);
   const [transfers, setTransfers] = useState([]);
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
     const stored = getStoredDemoState();
-    setBalance(stored.balance);
+    setBalance(Number.isFinite(stored.balance) ? stored.balance : initialCheckingBalance);
     setTransactions(stored.transactions);
     setTransfers(stored.transfers);
     setHydrated(true);
-  }, []);
+  }, [initialCheckingBalance]);
 
   useEffect(() => {
     if (!hydrated) return;
@@ -35,7 +40,7 @@ export function BankingProvider({ children }) {
       setTransactions(fresh.transactions);
       setTransfers(fresh.transfers);
     },
-    submitTransfer: ({ recipient, iban, bank, amount, reference, currency = 'USD' }) => {
+    submitTransfer: ({ recipient, iban, bank, amount, reference, currency = 'EUR' }) => {
       const normalizedAmount = Number(amount);
       const fee = Number((normalizedAmount * 0.01).toFixed(2));
       const totalAmount = Number((normalizedAmount + fee).toFixed(2));
@@ -57,6 +62,7 @@ export function BankingProvider({ children }) {
         time,
         fee,
         totalAmount,
+        currency,
       });
 
       const transferRecord = {

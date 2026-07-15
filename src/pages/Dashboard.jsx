@@ -30,6 +30,7 @@ export default function Dashboard() {
 
   const recent = transactions.slice(0, 6);
   const accountBalance = balance;
+  const checkingCurrency = checking?.currency || 'EUR';
   const upcoming = [
     { id: 'u1', name: 'Rundfunkbeitrag', date: '2026-07-15', amount: 18.36 },
     { id: 'u2', name: 'E.ON Energie', date: '2026-07-18', amount: 84.2 },
@@ -68,7 +69,7 @@ export default function Dashboard() {
 
       {/* Balance cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
-        <StatCard label={t('dashboard.checking')} value={formatMoney(accountBalance, 'USD')} icon={Wallet} tone="default" delay={0} sub={checking.iban} />
+        <StatCard label={t('dashboard.checking')} value={formatMoney(accountBalance, checkingCurrency)} icon={Wallet} tone="default" delay={0} sub={checking.iban} />
         <StatCard label={t('dashboard.savings')} value={formatMoney(savings.balance)} icon={PiggyBank} tone="light" delay={0.05} />
         <StatCard label={t('dashboard.investment')} value={formatMoney(investment.balance)} icon={TrendingUp} tone="light" delay={0.1} sub={`+${investments.totalReturnPct}%`} />
         <StatCard label={t('dashboard.creditCard')} value={formatMoney(creditCard.spentMonthly)} icon={CreditCard} tone="gold" delay={0.15} sub={`•••• ${creditCard.last4}`} />

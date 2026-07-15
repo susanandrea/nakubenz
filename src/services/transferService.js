@@ -1,3 +1,5 @@
+import accounts from '../data/accounts.json';
+
 const DEMO_BALANCE_KEY = 'nk_demo_balance';
 const DEMO_TRANSACTIONS_KEY = 'nk_demo_transactions';
 const DEMO_TRANSFERS_KEY = 'nk_demo_transfers';
@@ -10,7 +12,7 @@ const defaultBaseTransactions = [
     description: 'Salary Deposit',
     category: 'Income',
     amount: 3200,
-    currency: 'USD',
+    currency: 'EUR',
     status: 'Completed',
     referenceNumber: 'TRX-100001',
     merchant: 'Northwind Ltd',
@@ -27,7 +29,7 @@ const defaultBaseTransactions = [
     description: 'Grocery Store',
     category: 'Shopping',
     amount: 86.4,
-    currency: 'USD',
+    currency: 'EUR',
     status: 'Completed',
     referenceNumber: 'TRX-100002',
     merchant: 'Fresh Market',
@@ -39,7 +41,9 @@ const defaultBaseTransactions = [
   },
 ];
 
-export const DEMO_INITIAL_BALANCE = 200;
+const checkingAccount = accounts.find((account) => account.type === 'checking');
+
+export const DEMO_INITIAL_BALANCE = Number(checkingAccount?.balance ?? 200);
 
 function readStorage(key, fallback) {
   if (typeof window === 'undefined') return fallback;
@@ -96,7 +100,7 @@ export function generateReferenceNumber() {
   return `TRX-${Math.floor(100000 + Math.random() * 900000)}`;
 }
 
-export function createTransferTransaction({ recipient, amount, bank, referenceNumber, balanceAfter, date, time, fee, totalAmount }) {
+export function createTransferTransaction({ recipient, amount, bank, referenceNumber, balanceAfter, date, time, fee, totalAmount, currency = 'EUR' }) {
   return {
     id: `tx-${Date.now()}`,
     date,
@@ -104,7 +108,7 @@ export function createTransferTransaction({ recipient, amount, bank, referenceNu
     description: `Transfer to ${recipient}`,
     category: 'Bank Transfer',
     amount: -Number(amount),
-    currency: 'USD',
+    currency,
     status: 'Completed',
     referenceNumber,
     merchant: 'Bank Transfer',
