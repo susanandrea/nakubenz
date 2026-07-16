@@ -225,7 +225,7 @@ export default function Transfer() {
           )}
         </AnimatePresence>
       </div>
-      <div className="mt-4 flex justify-end">
+      {/* <div className="mt-4 flex justify-end">
         <button
           onClick={() => {
             resetDemoData();
@@ -235,7 +235,7 @@ export default function Transfer() {
         >
           <RefreshCw size={14} /> Reset Demo Data
         </button>
-      </div>
+      </div> */}
     </div>
   );
 }
